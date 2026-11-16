@@ -56,6 +56,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Features/FocusTap/Scenes/FocusTap_Game.unity
     guid: f7d5fac46b29436cb35d9a7c95dd271e
+  - enabled: 1
+    path: Assets/Features/Templates/MinigameStarter/Scenes/MinigameStarter_Game.unity
+    guid: b791cb44798245fb85646eb869fd9992
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
