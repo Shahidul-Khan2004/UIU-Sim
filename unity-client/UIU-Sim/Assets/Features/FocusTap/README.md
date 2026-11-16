@@ -19,6 +19,21 @@ The code is in `Runtime/FocusTapSimulation.cs` (movement, hit detection, and sco
 
 Keep changes inside this feature while experimenting. Do not change the shared input actions, campus scenes, player controls, authentication, or progression systems to make this test work.
 
-## Future campus integration
+## Place and test the station on campus
 
-`FocusTap_Game` contains the runtime controller and no test harness. A future host can add the scene to Build Settings, load it additively, find `FocusTapController` in that scene, and call `StartSession` with a result callback. The callback reports completion or cancellation and a normalized score; it does not save progress. The host must own input and cursor coordination, decide what to do with the result, call `CloseSession`, and unload the scene. These integration steps are not implemented yet.
+No station is placed automatically. Choose a suitable campus floor and add it yourself:
+
+1. In Unity's Project window, browse to `Assets/Features/FocusTap/Prefabs` and find `PF_FocusTapStation`.
+2. Open your chosen floor scene. Drag the prefab from the Project window into that scene's Hierarchy or Scene view.
+3. Select the station and adjust its Position, Rotation, and Scale in the Inspector. Put the cube where the player can stand nearby and aim at it without blocking a path or another interactable. Save the scene.
+4. Open `Assets/Scenes/Main/UIU_Main` and enter Play Mode using the normal game setup. Travel to the floor where you placed the station; follow the normal login or save flow when needed.
+5. Approach the cube and look at it until the existing `[E] Focus Tap — Play` prompt appears. Press E.
+6. Play using Space, mouse click, or touch. Complete five attempts or press Escape to cancel. The game closes, a temporary notification reports the result, and campus controls return. Interact again to play another run.
+
+Remove the prefab instance from the scene to remove the test station. `FocusTap_Test` remains the independent test scene.
+
+## Campus integration
+
+`Integration/FocusTapStation.cs` implements the existing `IInteractable`. It temporarily suspends campus controls, opens `FocusTap_Game` additively without changing the active campus scene, starts the controller, unloads the minigame after completion or cancellation, and restores the captured states. The result is shown locally and is not saved or sent to the backend. The game scene is included in the build scene list; the test harness is only in the test scene.
+
+For another minigame, create its own scene and controller, then make a small station adapter following this one: load that scene, pass the controller a completion callback, close and unload the scene, and restore captured controls on every exit path. Keep its rules independent of campus systems and let the host decide how to use its result.
